@@ -1,0 +1,115 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to build, for example v0.3.1. Leave empty to build the selected branch.
+        type: string
+        default: ""
+      attach:
+        description: Add the files to the published release of that tag instead of a draft
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS (Apple Silicon)
+            os: macos-latest
+            target: aarch64-apple-darwin
+          - name: Linux (x86-64)
+            os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+    env:
+      TAG: ${{ inputs.tag || (github.ref_type == 'tag' && github.ref_name) || '' }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
+        with:
+          toolchain: "1.97.1"
+
+      - uses: Swatinem/rust-cache@e9d7b9f1e587218970671bac74e5511ed9506e6a
+        with:
+          workspaces: src-tauri
+
+      - name: Check that the tag matches the version
+        run: |
+          if [ -z "$TAG" ]; then
+            if [ "${{ inputs.attach }}" = "true" ]; then
+              echo "::error::Attaching to a published release needs a tag."
+              exit 1
+            fi
+            exit 0
+          fi
+          version="$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error file=package.json,title=Version mismatch::Tag $TAG does not match the application version $version."
+            exit 1
+          fi
+
+      - name: Release notes
+        id: notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "body<<NOTES_END"
+            if [ "${{ inputs.attach }}" = "true" ]; then
+              gh release view "$TAG" --json body --jq .body
+            else
+              cat <<'DEFAULT_NOTES'
+          Installers for macOS (Apple Silicon) and Linux.
+          On macOS, open the DMG and drag Kaptan to Applications; the app is not signed with an
+          Apple Developer ID, so right-click it and choose Open the first time.
+          On Linux, use the .deb or .rpm package, or the AppImage.
+          DEFAULT_NOTES
+            fi
+            echo "NOTES_END"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf xdg-utils libxdo-dev libssl-dev file rpm
+
+      - run: npm ci
+
+      - uses: tauri-apps/tauri-action@944946e3e4cac6603d1fe8f514171e9ecd3c78aa
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ env.TAG || 'v__VERSION__' }}
+          releaseName: Kaptan v__VERSION__
+          releaseBody: ${{ steps.notes.outputs.body }}
+          retryAttempts: 3
+          prerelease: false
+          releaseDraft: ${{ inputs.attach && 'false' || 'true' }}
+          args: --target ${{ matrix.target }}
+          uploadUpdaterJson: false
+          uploadUpdaterSignatures: false
