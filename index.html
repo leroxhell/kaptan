@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="dark" spellcheck="false" writingsuggestions="false">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kaptan</title>
+    <style>
+      html, body, #root { height: 100%; margin: 0; }
+      body { background: #101114; color: #e8eaed; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      #boot-shell { height: 100%; display: flex; align-items: center; justify-content: center; padding: 32px; box-sizing: border-box; }
+      #boot-card { width: min(420px, 100%); text-align: center; }
+      #boot-mark { width: 42px; height: 42px; margin: 0 auto 18px; border-radius: 12px; display: grid; place-items: center; background: #1d1f25; box-shadow: inset 0 0 0 1px #262931; color: #60a5fa; font-size: 20px; font-weight: 700; }
+      #boot-title { font-size: 15px; font-weight: 650; }
+      #boot-detail { margin-top: 8px; color: #9aa1ac; font-size: 12.5px; line-height: 1.5; overflow-wrap: anywhere; }
+      #boot-spinner { width: 18px; height: 18px; margin: 18px auto 0; border: 2px solid #2a2e36; border-top-color: #60a5fa; border-radius: 50%; animation: boot-spin 800ms linear infinite; }
+      #boot-recovery { margin-top: 18px; opacity: 0; pointer-events: none; animation: boot-reveal 0s 8s forwards; }
+      #boot-recovery p { color: #848c98; font-size: 11.5px; line-height: 1.5; }
+      #boot-recovery a { display: inline-block; margin-top: 6px; border-radius: 7px; padding: 7px 13px; background: #3b82f6; color: white; font-size: 12.5px; font-weight: 600; text-decoration: none; }
+      @media (prefers-color-scheme: light) {
+        body { background: #f5f6f8; color: #1a1d22; }
+        #boot-mark { background: #ffffff; box-shadow: inset 0 0 0 1px #dfe2e7; color: #2563eb; }
+        #boot-detail { color: #5b6470; }
+        #boot-spinner { border-color: #dfe2e7; border-top-color: #2563eb; }
+        #boot-recovery p { color: #6b7480; }
+        #boot-recovery a { background: #2563eb; }
+      }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      @keyframes boot-reveal { to { opacity: 1; pointer-events: auto; } }
+    </style>
+  </head>
+
+  <body>
+    <div id="root">
+      <div id="boot-shell" role="status" aria-live="polite">
+        <div id="boot-card">
+          <div id="boot-mark">K</div>
+          <div id="boot-title">Starting Kaptan…</div>
+          <div id="boot-detail">Preparing the application and connecting to the local service.</div>
+          <div id="boot-spinner" aria-hidden="true"></div>
+          <div id="boot-recovery">
+            <p>Startup is taking longer than expected. Your clusters have not been changed.</p>
+            <a href="/">Reload Kaptan</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/bootstrap.ts"></script>
+  </body>
+</html>

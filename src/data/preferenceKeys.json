@@ -1,0 +1,8 @@
+[
+  "kaptan.active", "kaptan.recentCtxs", "kaptan.clusterAliases",
+  "kaptan.theme", "kaptan.themeMode", "kaptan.colorTheme",
+  "kaptan.logAppearance", "kaptan.terminalAppearance",
+  "kaptan.workspaces", "kaptan.columnWidths", "kaptan.favorites", "kaptan.filterMemory", "kaptan.island",
+  "kaptan.portForwardProfiles", "kaptan.deepLinkClusterMappings",
+  "kaptan.ai.provider.v1", "kaptan.helm.sources.v1"
+]

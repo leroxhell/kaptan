@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <defs>
+    <linearGradient id="surface" x1="162" y1="104" x2="860" y2="930" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#23262D"/>
+      <stop offset="1" stop-color="#101114"/>
+    </linearGradient>
+    <linearGradient id="kube" x1="342" y1="278" x2="700" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#60A5FA"/>
+      <stop offset="0.52" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(510 438) rotate(90) scale(500)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3B82F6" stop-opacity="0.28"/>
+      <stop offset="0.64" stop-color="#3B82F6" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="155" y="155" width="714" height="714" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#000000" flood-opacity="0.34"/>
+    </filter>
+    <clipPath id="app-shape">
+      <rect x="44" y="44" width="936" height="936" rx="220"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#app-shape)">
+    <rect x="44" y="44" width="936" height="936" rx="220" fill="url(#surface)"/>
+    <circle cx="510" cy="438" r="500" fill="url(#glow)"/>
+    <path d="M44 766C214 684 313 690 468 763C626 838 788 833 980 706V980H44V766Z" fill="#0B0C0F" fill-opacity="0.28"/>
+  </g>
+
+  <rect x="45.5" y="45.5" width="933" height="933" rx="218.5" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="3"/>
+
+  <path
+    d="M512 205L748 319L806 575L642 777H382L218 575L276 319L512 205Z"
+    fill="url(#kube)"
+    stroke="#93C5FD"
+    stroke-width="10"
+    stroke-linejoin="round"
+    filter="url(#shadow)"
+  />
+  <path d="M512 225L729 330L782 566L631 752H393L242 566L295 330L512 225Z" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="8" stroke-linejoin="round"/>
+
+  <g stroke="#FFFFFF" stroke-width="42" stroke-linecap="round">
+    <path d="M512 414V309"/>
+    <path d="M512 414V309" transform="rotate(51.4286 512 512)"/>
+    <path d="M512 414V309" transform="rotate(102.857 512 512)"/>
+    <path d="M512 414V309" transform="rotate(154.286 512 512)"/>
+    <path d="M512 414V309" transform="rotate(205.714 512 512)"/>
+    <path d="M512 414V309" transform="rotate(257.143 512 512)"/>
+    <path d="M512 414V309" transform="rotate(308.571 512 512)"/>
+    <circle cx="512" cy="512" r="77" fill="none"/>
+  </g>
+  <circle cx="512" cy="512" r="42" fill="#2563EB"/>
+  <circle cx="512" cy="512" r="30" fill="#1D4ED8"/>
+</svg>
